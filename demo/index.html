@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Thales Peixe · Portfólio de dados</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b111b;--canvas:#101925;--card:#141f2e;--rule:#283647;--ink:#f1f5fa;--sub:#a5b5c7;--mint:#5ce1be;--blue:#83a6ff;--violet:#ba9dfc;--gold:#fac175;--red:#f58c8f}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+button{border:0;background:none;padding:0}a{text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:hover,a:hover{filter:brightness(1.2)} h1,h2,p{margin:0} h1{font-size:clamp(26px,2.35vw,38px);font-weight:620;letter-spacing:-.04em;line-height:1.2}
+h2{font-weight:600;letter-spacing:-.018em;font-size:19px;line-height:1.35}
+aside{background:var(--canvas);padding:30px 16px;display:flex;flex-direction:column;border-right:1px solid var(--rule)}
+body{display:grid;grid-template-columns:247px minmax(0,1fr);min-height:100vh}
+main{min-width:0;width:100%;max-width:1650px;margin:auto;padding:0 3vw 28px;align-self:start;margin-top:0}
+.person,.line,.menu,.tag,.navitem,.pills,.legend,.money,.pair,.crumb{display:flex;align-items:center;gap:12px}
+.line,.pair,.money{justify-content:space-between}.line,.legend,.pair,.crumb{flex-wrap:wrap}
+.person{padding:0 8px 26px;border-bottom:1px solid var(--rule);margin-bottom:25px}
+.person b{font-size:17px;letter-spacing:-.035em}.person small,.stat span,.muted,small,.kicker{color:var(--sub)}
+.person small,.stat span{display:block}.stamp{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:#0c2728;font-size:19px;letter-spacing:-1px;font-weight:800}
+.navitem{font-size:14px;line-height:1.24;color:#bfccda;border-radius:8px;padding:15px 10px;margin:4px 0;font-weight:500;gap:10px}
+.navitem span,.micro,.kicker{font:600 12px/1.4 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+.navitem span{color:#8596ab}.navitem[aria-current],.navitem:hover{background:#1a373a;color:#83f6d3}.navitem[aria-current] span{color:var(--mint)}
+aside .kicker{margin:0 10px 10px}.foot{margin-top:auto;border-top:1px solid var(--rule);padding:18px 10px 0;color:var(--sub);font-size:13px}
+.crumb{border-bottom:1px solid var(--rule);height:68px;color:var(--sub);font-size:14px;gap:10px}
+.tag{margin-left:auto;font-size:13px;font-weight:500;gap:7px;color:#c8d7e6}
+.tag:before,.dot{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:3px}
+.head{padding:25px 0 23px}.head p{margin-top:6px;color:var(--sub);font-size:16px}
+.panel,.stat,details{background:var(--card);border:1px solid var(--rule);border-radius:15px;min-width:0}
+.stats,.duo,.trio,.blocks{display:grid;gap:16px;margin:16px 0}
+.stats{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+.duo{grid-template-columns:1.7fr 1fr}.trio{grid-template-columns:repeat(3,1fr)}.blocks{grid-template-columns:1fr 1fr}
+.stat{padding:18px 20px}.stat span{font-weight:500;font-size:14px}
+.stat b{display:block;font-weight:620;letter-spacing:-.04em;line-height:1.22;font-size:clamp(24px,2.1vw,36px);margin:6px 0;overflow-wrap:anywhere}
+.stat small,small{font-size:13px}
+.pos,.mint{color:var(--mint)}.neg{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+.panel{padding:22px 24px}.panel>p{margin-top:6px}.panel .line small{display:block}
+.pills,.btn,select{background:#0f1723;border:1px solid #334457;border-radius:9px;padding:4px;display:inline-flex;gap:3px;flex-wrap:wrap}
+.pills button,select,.btn{padding:8px 13px;color:#bbcbda;font-size:14px;font-weight:600;border-radius:6px}
+.pills button[aria-pressed=true],.btn{background:var(--mint);color:#0a2927}.btn{border:1px solid var(--mint);padding:10px 16px}
+.pills button:hover{color:white;background:#27384c}.pills button[aria-pressed=true]:hover{background:var(--mint);color:#123}
+.legend{color:#c2cfde;font-size:13px;margin-top:16px;gap:18px}.legend span{display:flex;align-items:center;gap:5px}
+svg{display:block;max-width:100%;overflow:visible}.plot{width:100%;margin:4px 0 0}.axis{font:13px "Segoe UI",sans-serif;fill:#a5b5c7}
+.donut{display:grid;place-items:center;margin:14px auto;height:149px;position:relative}
+.donut svg{width:148px;height:148px}.donut div{position:absolute;text-align:center}.donut b{font-size:20px;display:block;letter-spacing:-.04em}
+.money{font-size:14px;margin-top:9px;gap:5px}.money span{color:#c7d3e1}.money b{font-weight:600}
+.note{margin:16px 0;padding:16px 20px;border:1px solid #2a484b;border-radius:11px;background:#11292f;color:#cce8e3;font-size:15px}.note b{color:#77edcb}
+details{margin-top:18px;background:var(--canvas);padding:17px 22px}
+summary{cursor:pointer;font-weight:600;color:#c4d0df}details p{color:#beccdd;max-width:90ch;line-height:1.6}details h2{color:var(--mint);margin:16px 0 4px;font-size:16px}
+.control{display:block;margin:21px 0}.control b{float:right;color:var(--mint)}
+input[type=range]{accent-color:var(--mint);width:100%;display:block;margin:13px 0 0}
+.tab{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+th{color:#a9b9ca;font-weight:500;font-size:13px}th,td{padding:14px 11px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+td strong{font-weight:600}.badge{font-size:13px;font-weight:500;background:#223247;padding:4px 9px;border-radius:7px;display:inline-block}
+.badge.mint{background:#143a3a}.badge.gold{background:#382f24}.badge.neg{background:#392a35}
+.barline{margin:22px 0}.track{height:10px;background:#263547;margin-top:7px;border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px}
+.cardnum{font-size:34px;font-weight:600;letter-spacing:-1px;line-height:1.25;margin:7px 0}
+.sub{color:var(--sub);font-size:14px;line-height:1.6;margin-top:8px}.item{padding:13px 0;border-bottom:1px solid var(--rule)}
+.item:last-child{border:0}.item .micro{display:block;margin-bottom:5px}.item button,.link{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.question{width:100%;border:1px solid #344456;text-align:left;padding:15px;margin-top:12px;border-radius:9px;color:#c7d4e3}
+.question[aria-pressed=true]{border-color:#3ba58f;background:#133633;color:var(--mint)}
+code{color:#abc3ff;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:16px 0}
+.flow h2{margin-top:12px}.flow p{line-height:1.5}.flow .panel{background:linear-gradient(140deg,#1a2f40,var(--card) 75%)}
+#mobile{display:none}
+@media(max-width:1150px){
+body{grid-template-columns:1fr}aside{display:none}#mobile{display:block}main{padding:0 3.5vw 24px}.desktop{display:none}
+}
+@media(max-width:880px){
+.duo,.blocks,.trio,.flow{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:18px}.plot{max-height:310px}
+.crumb{height:auto;min-height:60px;padding:12px 0}.tag{margin:0}.stat{padding:16px}.head p{font-size:15px}.head{padding:18px 0}
+}
+@media(max-width:540px){
+body{font-size:14px}#mobile{width:100%}.panel{padding:15px}.stat{padding:13px 10px}.stat b{font-size:21px}.stat small,.stat span{font-size:12px}
+.stats,.duo,.blocks,.trio,.flow{gap:9px}.pills button{padding:8px 9px;font-size:13px}h2{font-size:17px}.tag{font-size:12px}
+.crumb{gap:8px}.note{padding:14px;font-size:14px}td,th{padding:11px 8px}.head p{font-size:14px}.plot{min-width:490px}.scroller{overflow-x:auto}
+}
+</style></head>
+<body>
+<aside><div class="person"><div class="stamp">TP</div><div><b>Thales Peixe</b><small>Dados e Finanças</small></div></div>
+<div class="kicker">Projetos</div><nav aria-label="Projetos"></nav>
+<div class="foot">Portfólio de dados<br>Thales Peixe</div></aside>
+<main>
+<div class="crumb"><span class="desktop">Portfólio &nbsp; / &nbsp; <b id="id"></b></span><select aria-label="Escolher projeto" id="mobile"></select><span class="tag">Demonstração com dados fictícios</span></div>
+<div class="head"><h1></h1><p></p></div>
+<div id="work"></div>
+<details id="case"><summary>Como executei e o que mudou na operação</summary><div></div></details>
+</main>
+<script>
+'use strict';
+const cases = [
+  [
+    "01-infraestrutura-dados",
+    "Integração de dados",
+    "Como manter relatórios atualizados sem baixar arquivos de cada plataforma?",
+    "Python · PostgreSQL · GitHub Actions",
+    "Os dados de vendas, reembolsos e campanhas ficavam em sistemas diferentes. A cada atualização, era preciso reunir os arquivos e conferir se os registros já tinham sido importados.",
+    "Conectei APIs e planilhas a uma rotina em Python. Defini regras de identificação por fonte, tratei registros repetidos e organizei a carga no PostgreSQL. Agendei a execução pelo GitHub Actions e usei consultas SQL para consolidar os indicadores.",
+    "As áreas passaram a consultar uma base comum sem esperar a exportação manual de cada plataforma. As conferências puderam se concentrar nas divergências.",
+    "Reprocesse o lote. Os pedidos que já entraram continuam na base uma única vez. O registro sem código fica separado para revisão.",
+    "sample-code/sync_engine.py",
+    "Extração e carga em Python"
+  ],
+  [
+    "02-dashboard-financeiro",
+    "Dashboard financeiro",
+    "Quanto a campanha precisa vender para cobrir os custos?",
+    "PostgreSQL · Supabase · JavaScript · Netlify",
+    "A direção precisava comparar receita e custos, entender a contribuição das assinaturas e avaliar o investimento em mídia. Dependia de um relatório que rodava em uma máquina específica.",
+    "Organizei no PostgreSQL a apuração mensal do resultado. Separei vendas avulsas de assinaturas e criei uma aplicação web com acesso autenticado pelo Supabase. As consultas SQL alimentavam a visão mensal, a composição dos custos e um simulador de cenários.",
+    "A direção passou a consultar o resultado do mês pelo navegador e a testar o investimento necessário para cobrir os custos antes de decidir sobre a verba de campanha.",
+    "Alterne a janela do gráfico e abra o simulador. Aumente a taxa de reembolso e observe o retorno mínimo necessário para cobrir os custos.",
+    "sample-code/scenario_simulator.js",
+    "Lógica do simulador original"
+  ],
+  [
+    "03-automacao-rh",
+    "Operações de RH",
+    "Como atualizar os cadastros sem perder informações já validadas?",
+    "Python · Google Sheets · PostgreSQL",
+    "A planilha de origem e o cadastro da equipe tinham campos diferentes. A atualização precisava preservar os dados complementares já registrados.",
+    "Mapeei os campos da planilha, padronizei departamentos e separei os dados mantidos no banco dos que vinham da fonte. Automatizei a sincronização e preparei consultas por departamento e situação cadastral.",
+    "O RH passou a ter uma visão consolidada do quadro de pessoas. A rotina preservava os campos complementares sem exigir que alguém os digitasse novamente.",
+    "Alterne entre a origem e a base consolidada. Os exemplos usam identificadores fictícios, sem nomes ou contatos.",
+    "sample-code/hr_sync.py",
+    "Rotina em Python"
+  ],
+  [
+    "04-reconciliacao-pagamentos",
+    "Conciliação de pagamentos",
+    "Quais pedidos explicam a diferença entre o valor esperado e o recebido?",
+    "Python · pandas · SQL",
+    "Comparar apenas os totais dos relatórios de venda e pagamento dificultava descobrir qual transação precisava ser investigada.",
+    "Normalizei identificadores de pedidos e cruzei o histórico de vendas com os registros das plataformas. Separei pedidos ausentes, diferenças de valor e possíveis duplicidades de reembolso. Usei os registros para investigar os repasses.",
+    "O financeiro conseguiu localizar a origem de divergências e apresentar as transações correspondentes às plataformas para regularização.",
+    "Filtre as pendências e abra um pedido. Na demonstração, o esperado é a venda menos os reembolsos, sem taxas. Dois reembolsos do mesmo pedido são somados antes da comparação.",
+    "sample-code/reconciliation_engine.py",
+    "Motor de conciliação"
+  ],
+  [
+    "05-retencao-telecom",
+    "Retenção por bairro",
+    "Onde a equipe técnica deve investigar as causas dos cancelamentos?",
+    "Power BI · Excel · Análise de retenção",
+    "O volume total de cancelamentos escondia diferenças entre bairros. A equipe precisava separar problemas de conexão de outros motivos de saída.",
+    "Cruzei os motivos de cancelamento e as reclamações por bairro. Montei no Power BI uma visão de retenção que permitia investigar a concentração das perdas e os motivos registrados.",
+    "Suporte e equipe técnica usaram a análise para priorizar substituições de equipamentos e melhorias na rede. No período das ações de retenção, a taxa passou de 60% para 80% e os cancelamentos caíram 30%. O painel apoiou as decisões junto com outras iniciativas da equipe.",
+    "Alterne entre quantidade e taxa por base de clientes. Um bairro com mais cancelamentos pode ter uma proporção menor de perdas. A taxa exibida aqui é de cancelamento, não de retenção.",
+    "exemplo.sql",
+    "Consulta demonstrativa por bairro"
+  ],
+  [
+    "06-marketing-vendas",
+    "Campanhas e vendas",
+    "Qual campanha traz contatos que chegam a comprar?",
+    "Power BI · GA4 · CRM · Mídia paga",
+    "O custo por contato sozinho dizia pouco sobre o que acontecia depois que o comercial recebia o lead.",
+    "Integrei informações de mídia e CRM para acompanhar o caminho do anúncio até a venda. Trabalhei também no rastreamento de eventos e consolidei os indicadores de marketing e vendas em painéis.",
+    "Os times passaram a comparar a captação de contatos com as vendas efetivas e a consultar o desempenho das campanhas na rotina de decisão.",
+    "Mude a ordenação entre custo por lead e custo por venda. A demonstração atribui cada venda a uma campanha e considera apenas o investimento em mídia.",
+    "exemplo.sql",
+    "Cálculo demonstrativo de custos"
+  ],
+  [
+    "07-automacao-comercial",
+    "Distribuição de leads",
+    "Como entregar um novo contato ao comercial assim que ele chega?",
+    "Make · Webhooks · CRM",
+    "Um pedido de contato podia ficar parado até a próxima atualização manual da planilha.",
+    "Usei webhooks para receber o evento de cadastro e o Make para encaminhar as informações ao time comercial. Assim, o fluxo podia começar no envio do formulário.",
+    "O comercial passou a receber os novos contatos sem depender da atualização manual da planilha. O registro de entrega indica a chegada à equipe, sem pressupor que o vendedor já respondeu.",
+    "Simule a entrada de um contato. A mudança de estado representa o fluxo e não envia mensagens nem chama sistemas externos.",
+    "exemplo.py",
+    "Simulação local do fluxo"
+  ],
+  [
+    "08-consultas-ia",
+    "Consultas com IA",
+    "Como consultar os indicadores financeiros em linguagem natural?",
+    "MCP · SQL · PostgreSQL",
+    "A direção precisava consultar vendas e reembolsos sem montar consultas SQL a cada dúvida.",
+    "Desenvolvi um servidor MCP para conectar agentes de IA aos dados financeiros. As consultas organizavam as informações por indicador e período para responder às perguntas da operação.",
+    "A direção passou a consultar indicadores e campanhas em linguagem natural. A definição de cada métrica continuou sendo necessária para interpretar a resposta.",
+    "Escolha uma pergunta para ver o cálculo e a tabela de origem. A demonstração usa perguntas fixas e resultados determinísticos. Não executa um modelo de IA nem conecta o servidor de produção.",
+    "exemplo.py",
+    "Função demonstrativa de consulta"
+  ],
+  [
+    "09-modelos-bi",
+    "Modelos de BI",
+    "Como entregar novos painéis sem reconstruir a mesma base de análise?",
+    "Power BI · Power Query · DAX · PostgreSQL",
+    "Em consultoria, os projetos pediam indicadores parecidos, mas cada cliente trazia os dados em um formato diferente.",
+    "Organizei os dados em um modelo estrela, com tabelas de fatos e dimensões. Padronizei os tratamentos no Power Query, as medidas em DAX e a estrutura visual em modelos reutilizáveis do Power BI.",
+    "A padronização reduziu em cerca de 40% o tempo de entrega de dashboards personalizados. A equipe pôde dedicar mais tempo à validação dos indicadores de cada projeto.",
+    "Alterne o produto e observe como o mesmo conjunto de medidas responde ao filtro. A visualização é uma reconstrução web da lógica, sem arquivos de clientes.",
+    "medidas.dax",
+    "Medidas demonstrativas em DAX"
+  ]
+];
+const $=q=>document.querySelector(q);
+const work=$('#work');
+const num=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=n=>'R$ '+num(n),pct=n=>num(n,1)+'%',ratio=n=>num(n,2)+'x';
+const colors=['#5ce1be','#83a6ff','#ba9dfc','#fac175','#f58c8f'];
+const month=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const stat=(label,value,desc='',tone='')=>`<div class="stat"><span>${label}</span><b class="${tone}">${value}</b><small>${desc}</small></div>`;
+const badge=(x,color='mint')=>`<span class="badge ${color}">${x}</span>`;
+const note=t=>`<div class="note">${t}</div>`;
+const panel=(t,b)=>`<section class="panel"><h2>${t}</h2>${b}</section>`;
+const stats=(...list)=>'<div class="stats">'+list.join('')+'</div>';
+const group=(cls,...list)=>`<div class="${cls}">${list.join('')}</div>`;
+const pills=(name,choices)=>`<div class="pills">${choices.map((x,i)=>`<button data-action="${name}" data-i="${i}" aria-pressed="${s[name]===i}">${x}</button>`).join('')}</div>`;
+const row=(a,b)=>`<div class="line">${a}${b}</div>`;
+const table=(h,rows)=>`<div class="tab"><table><thead><tr>${h.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const money=(a,b,c='')=>`<div class="money"><span>${a}</span><b class="${c}">${b}</b></div>`;
+const bars=(r,max)=>r.map(([name,n,label],i)=>`<div class="barline">${money(name,label)}<div class="track"><i style="width:${100*n/max}%;background:${colors[i%5]}"></i></div></div>`).join('');
+const dot=i=>`<i class="dot" style="background:${colors[i]}"></i>`;
+const btn=(label,key,i=1,cls='btn')=>`<button class="${cls}" data-action="${key}" data-i="${i}">${label}</button>`;
+function donut(items){
+ const sum=items.reduce((a,r)=>a+r[1],0);
+ let offset=0;
+ const arcs=items.map((r,i)=>{
+   const p=r[1]*100/sum;
+   const arc=`<circle cx="80" cy="80" r="68" pathLength="100" fill="none" stroke="${colors[i]}" stroke-width="16" stroke-dasharray="${p-.85} 100" stroke-dashoffset="-${offset}" transform="rotate(-90 80 80)"/>`;
+   offset+=p;return arc;
+ }).join('');
+ return `<div class="donut"><svg viewBox="0 0 160 160" aria-hidden="true">${arcs}</svg><div><small>Total</small><b>${brl(sum)}</b></div></div>`+items.map(([label,v],i)=>money(dot(i)+' '+label,brl(v))).join('');
+}
+function plot(a,b){
+ const n=a.length, x=i=>44+i*602/(n-1),y=v=>236-v*1.32;
+ let lines='';
+ for(let k=0;k<=160;k+=40)lines+=`<line x1="44" y1="${y(k)}" x2="650" y2="${y(k)}" stroke="#314254" stroke-dasharray="4 5"/><text class="axis" x="31" y="${y(k)+4}" text-anchor="end">${k}</text>`;
+ function graph(data,i){
+   const coords=data.map((v,k)=>x(k)+','+y(v)).join(' ');
+   return (i===0?`<polygon points="44,236 ${coords} 646,236" fill="url(#fade)"/>`:'')+
+   `<polyline points="${coords}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-linejoin="round"/>`+
+   data.map((v,k)=>`<circle cx="${x(k)}" cy="${y(v)}" r="4.3" fill="${colors[i]}" stroke="#152431" stroke-width="2"><title>${month[12-n+k]} · ${i?'Custos':'Receita'} · ${brl(v*1000)}</title></circle>`).join('');
+ }
+ return `<div class="legend"><span>${dot(0)}Receita líquida</span><span>${dot(1)}Custos totais</span><span>R$ mil</span></div><div class="scroller"><svg class="plot" role="img" aria-label="Receita e custos em milhares de reais" viewBox="0 0 675 280"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5ce1be" stop-opacity=".24"/><stop offset="1" stop-color="#5ce1be" stop-opacity=".01"/></linearGradient></defs>${lines}${graph(a,0)}${graph(b,1)}${month.slice(-n).map((m,i)=>`<text x="${x(i)}" y="262" text-anchor="middle" class="axis">${m}</text>`).join('')}</svg></div>`;
+}
+const initial={page:0,months:2,ads:40000,roas:3,refund:5,fixed:56000,batch:0,hr:1,pend:0,order:1,rank:1,cost:1,lead:0,ask:0,model:0};
+let s={...initial},current;
+function finances(){
+ const top=row(pills('page',['Resultado mensal','Simulador']),'<span class="muted">Dezembro · Cenário de referência</span>');
+ if(s.page===1)return top+scenario();
+ const n=[3,6,12][s.months],a=[76,85,81,103,92,101,120,111,126,117,138,132],b=[68,72,78,76,79,88,82,91,87,95,101,96];
+ return top+stats(stat('Receita líquida','R$ 132.000','R$ 18.000 em assinaturas'),stat('Resultado','R$ 36.000','Receita menos custos','mint'),stat('Margem','27,3%','Sobre a receita líquida'),stat('Retorno da mídia','3,00x','Vendas brutas ÷ mídia','blue'))+
+ group('duo','<section class="panel">'+row('<h2>Receita e custos</h2>',pills('months',['3M','6M','12M']))+plot(a.slice(-n),b.slice(-n))+'</section>',
+ panel('Composição dos custos',donut([['Mídia',40000],['Equipe',31000],['Operação',18000],['Software',7000]])))+
+ note('<b>Leitura do mês</b> &nbsp; As vendas após reembolsos cobriram os custos com uma sobra de R$ 18.000. As assinaturas acrescentaram outros R$ 18.000 ao resultado.');
+}
+function scenario(){
+ const control=(k,label,min,max,step)=>`<label class="control">${label}<b id="value-${k}"></b><input type="range" data-key="${k}" min="${min}" max="${max}" step="${step}" value="${s[k]}"></label>`;
+ return '<div class="blocks">'+panel('Premissas do cenário','<p class="sub">Assinaturas líquidas fixadas em R$ 18.000.</p>'+control('ads','Investimento em mídia',10000,80000,1000)+control('roas','Retorno da mídia',1,5,.05)+control('refund','Reembolsos',0,30,1)+control('fixed','Outros custos',20000,100000,1000)+btn('Restaurar valores','reset',0,'link'))+'<div id="result" aria-live="polite"></div></div><div class="note"><b>Como ler</b> &nbsp; O ponto de equilíbrio considera as assinaturas como receita adicional. A taxa de reembolso incide somente sobre a venda bruta das campanhas.</div>';
+}
+function calculate(){
+ const {ads,roas,refund,fixed}=s,gross=ads*roas,returned=gross*refund/100,net=gross-returned+18000,cost=ads+fixed,profit=net-cost,min=(cost-18000)/(ads*(1-refund/100));
+ for(const k of ['ads','roas','refund','fixed'])$('#value-'+k).textContent=k==='roas'?ratio(roas):k==='refund'?num(refund)+'%':brl(s[k]);
+ $('#result').innerHTML=panel('Resultado simulado','<p class="cardnum '+(profit<0?'neg':'mint')+'">'+brl(profit)+'</p><small>Margem de '+pct(100*profit/net)+'</small>'+
+ money('Vendas brutas',brl(gross))+money('Reembolsos','− '+brl(returned))+money('Assinaturas',brl(18000))+money('Receita líquida',brl(net),'mint')+money('Custos totais','− '+brl(cost))+
+ '<div class="note"><b>ROAS de equilíbrio &nbsp; '+ratio(min)+'</b><p>Para cobrir todos os custos, a campanha precisa vender '+brl(Math.ceil((cost-18000)/(1-refund/100)))+' antes dos reembolsos.</p></div>');
+}
+function ingestion(){
+ const lot=[['V-041','Loja A',250],['V-042','Loja A',180],['V-042','Loja A',180],['V-043','Loja B',120],['','Loja B',60],['V-044','Loja B',90]];
+ const seen=new Set(),clean=new Map();
+ function load(){for(const [id,,value] of lot)if(id)clean.set(id,value)}
+ load();if(s.batch)load();
+ const rows=lot.map(([id,src,v],i)=>{
+   const status=!id?badge('Sem código','neg'):seen.has(id)?badge('Duplicado','gold'):badge(s.batch?'Já carregado':'Carregado');
+   seen.add(id);
+   return ['Linha '+(i+1),src,id||'—',brl(v),status]
+ });
+ return row('<span class="muted">Importação de pedidos · Lote 07</span>',btn(s.batch?'Voltar ao primeiro lote':'Reprocessar lote','batch',1-s.batch))+
+ stats(stat('Linhas na origem','6','Duas fontes'),stat('Pedidos na base',clean.size,'Identificadores distintos','mint'),stat('Inseridos agora',s.batch?0:clean.size,'Nesta execução','blue'),stat('Sem código','1','Requer conferência','gold'))+
+ panel('Controle da importação',table(['Entrada','Fonte','Pedido','Valor','Tratamento'],rows))+
+ note('<b>Conferência</b> &nbsp; O pedido V-042 aparece duas vezes na origem. Após a carga, a soma dos pedidos únicos é '+brl([...clean.values()].reduce((a,b)=>a+b,0))+'.');
+}
+function people(){
+ const dep=[['E-08','Atendimento','Ativo','Preservado'],['E-11','Operações','Ativo','Preservado'],['E-12','Atendimento','Ativo','Pendente'],['E-14','Operações','Inativo','Arquivado'],['E-17','Dados','Ativo','Preservado']];
+ const rows=dep.map(([id,d,status,field])=>[id,d,badge(status,status==='Ativo'?'mint':'blue'),s.hr?badge(field,field==='Pendente'?'gold':field==='Arquivado'?'blue':'mint'):'—']);
+ return row(pills('hr',['Planilha de origem','Base consolidada']),'<small>Cadastros fictícios · Sem dados pessoais</small>')+
+ stats(stat('Cadastros',5,'Chave por pessoa'),stat('Pessoas ativas',4,'Em três áreas','mint'),stat('Campos preservados',s.hr?3:'—','Após sincronização'),stat('Revisão',s.hr?1:'—','Cadastro novo','gold'))+
+ group('duo',panel('Sincronização de cadastros',table(['Código','Equipe','Situação','Campo local'],rows)),panel('Pessoas ativas',bars(['Atendimento','Operações','Dados'].map(d=>{const n=dep.filter(r=>r[1]===d&&r[2]==='Ativo').length;return [d,n,n]}),4)))+
+ note('<b>Regra de sincronização</b> &nbsp; O campo complementar pertence ao banco. Uma importação da planilha deve preservar esse valor nos registros já cadastrados.');
+}
+function reconciliation(){
+ const rows=[['P-101',250,[],250],['P-102',180,[20,10],150],['P-103',120,[20],80],['P-104',90,[],null],['P-105',300,[30],270],['P-106',160,[],160]].map(([id,v,refs,p],i)=>{
+    const ref=refs.reduce((a,b)=>a+b,0),due=v-ref;
+    return {id,i,v,refs,ref,p,due,gap:due-(p??0)}
+ });
+ const visible=rows.filter(x=>!s.pend||x.gap),x=visible.find(x=>x.i===s.order)||visible[0];
+ const sum=k=>rows.reduce((a,r)=>a+(r[k]??0),0);
+ return row(pills('pend',['Todos os pedidos','Só pendências']),'<small>Selecione um pedido para conferir a conta</small>')+
+ stats(stat('Repasse previsto',brl(sum('due')),'Vendas menos reembolsos'),stat('Recebido',brl(sum('p')),'Valores localizados'),stat('Diferença',brl(sum('gap')),'Saldo a conferir','gold'),stat('Divergências','2 de 6','Pedidos para revisão','gold'))+
+ panel('Conferência por pedido',table(['Pedido','Venda','Reembolsos','Previsto','Recebido','Diferença','Situação'],visible.map(r=>[btn(r.id,'order',r.i,'link'),brl(r.v),brl(r.ref),brl(r.due),r.p===null?'—':brl(r.p),brl(r.gap),r.p===null?badge('Sem repasse','neg'):r.gap?badge('Valor divergente','gold'):badge('Conferido')])))+
+ note('<b>'+x.id+'</b> &nbsp; '+brl(x.v)+(x.refs.length?' − '+x.refs.map(brl).join(' − '):'')+' = '+brl(x.due)+' previstos. '+(x.p===null?'Nenhum repasse localizado.':'Recebido '+brl(x.p)+'. Diferença de '+brl(x.gap)+'.'));
+}
+function retention(){
+ const data=[['Colinas',1200,36,13,8],['Jardins',450,27,39,20],['Mirante',800,16,9,4],['Lagoa',500,20,15,10],['Bosque',600,15,8,3]];
+ const rate=r=>100*r[2]/r[1],val=r=>s.rank?rate(r):r[2],sum=i=>data.reduce((a,r)=>a+r[i],0);
+ const order=[...data].sort((a,b)=>val(b)-val(a));
+ return row(pills('rank',['Cancelamentos','Taxa por bairro']),'<small>Base no início do mês · Bairros fictícios</small>')+
+ stats(stat('Clientes na base',num(sum(1)),'Início do período'),stat('Cancelamentos',sum(2),'Durante o mês'),stat('Taxa geral',pct(sum(2)/sum(1)*100),'Saídas ÷ base inicial','blue'),stat('Maior taxa','Jardins','6,0% da base','gold'))+
+ group('blocks',panel(s.rank?'Taxa de cancelamento':'Quantidade de cancelamentos',bars(order.map(r=>[r[0],val(r),s.rank?pct(val(r)):num(val(r))]),val(order[0]))),
+ panel('Sinais por bairro','<p class="sub">Reclamações de conexão e saídas por falha técnica.</p>'+table(['Bairro','Base','Reclamações','Saídas técnicas'],order.map(r=>[r[0],num(r[1]),r[3],r[4]]))))+
+ note('<b>Onde investigar?</b> &nbsp; Colinas tem mais cancelamentos em volume. Jardins tem a maior taxa e concentra mais reclamações de conexão. Vale verificar a rede desse bairro primeiro.');
+}
+function marketing(){
+ const rows=[['Busca',5400,180,30],['Vídeo',4800,400,12],['Social',3600,180,18],['Retorno',2700,90,18]];
+ const cost=r=>r[1]/r[2+s.cost],sum=i=>rows.reduce((a,r)=>a+r[i],0);
+ rows.sort((a,b)=>cost(a)-cost(b));
+ return row(pills('cost',['Custo por lead','Custo por venda']),'<small>Campanhas · Mês de referência</small>')+
+ stats(stat('Mídia',brl(sum(1)),'Investimento total'),stat('Leads',sum(2),'Contatos recebidos'),stat('Vendas',sum(3),'Registradas no CRM','mint'),stat('Conversão',pct(sum(3)*100/sum(2)),'Vendas ÷ leads'))+
+ group('duo',panel('Da campanha à venda',table(['Campanha','Mídia','Leads','Vendas','Conversão'],rows.map(r=>[r[0],brl(r[1]),r[2],r[3],pct(r[3]/r[2]*100)]))),
+ panel(s.cost?'Custo por venda':'Custo por lead',bars(rows.map(r=>[r[0],cost(r),brl(cost(r))]),Math.max(...rows.map(cost)))))+
+ note('<b>Leitura do funil</b> &nbsp; Vídeo captou leads a R$ 12, mas exigiu R$ 400 de mídia por venda. Em Retorno, cada venda custou R$ 150 de mídia.');
+}
+function leads(){
+ const n=s.lead;
+ const data=[['L-021','Busca','Demonstração'],['L-022','Social','Orçamento'],['L-023','Vídeo','Dúvida'],['L-024','Busca','Orçamento']].slice(0,3+n);
+ return row('<span class="muted">Simulação local · Nenhum contato real</span>',btn(n?'Reiniciar demonstração':'Simular novo contato','lead',1-n))+
+ group('flow',...[['Formulário','O envio registra a origem e o assunto do pedido.'],['Webhook e Make','O fluxo recebe o evento e organiza os campos do contato.'],['Equipe comercial','O pedido chega à fila para a equipe iniciar o atendimento.']].map(([label,desc],i)=>`<div class="panel"><span class="micro mint">Etapa 0${i+1} ${i<2?' →':''}</span><h2>${label}</h2><p class="sub">${desc}</p></div>`))+
+ panel('Fila de contatos',table(['Código','Origem','Interesse','Entrega','Resposta'],data.reverse().map(([k,d,a])=>[k,d,a,badge('Entregue'),badge('Aguardando','gold')])))+
+ note('<b>'+data.length+' contatos entregues</b> &nbsp; A entrega ao comercial encerra a automação. A primeira resposta ao cliente é um evento separado.');
+}
+function queries(){
+ const data=[['Loja',45000,2200],['Clube',31000,1000],['Cursos',17000,800]];
+ const gross=data.reduce((n,r)=>n+r[1],0),refund=data.reduce((n,r)=>n+r[2],0);
+ const choices=[['Quanto foi vendido no mês?',brl(gross),'Somar o valor bruto dos pedidos.','SUM(vendas)'],['Quanto foi reembolsado?',brl(refund),'Somar os reembolsos do período.','SUM(reembolsos)'],['Quanto sobrou após os reembolsos?',brl(gross-refund),'Subtrair os reembolsos das vendas antes de descontar taxas e custos.','SUM(vendas) − SUM(reembolsos)']];
+ const item=choices[s.ask];
+ return row(badge('Demonstração sem modelo conectado','blue'),'<small>Consulta de indicadores · Dezembro</small>')+
+ group('blocks',panel('Perguntas de exemplo',choices.map(([q],i)=>`<button data-action="ask" data-i="${i}" class="question" aria-pressed="${s.ask===i}">${q}</button>`).join('')),
+ panel('Resposta calculada','<p class="cardnum mint">'+item[1]+'</p><p>'+item[2]+'</p><div class="note"><code>'+item[3]+'</code></div>'))+
+ panel('Dados usados na resposta',table(['Linha','Vendas','Reembolsos','Após reembolsos'],data.map(r=>[r[0],brl(r[1]),brl(r[2]),brl(r[1]-r[2])])))+
+ note('<b>Como funciona</b> &nbsp; No projeto, um servidor MCP conecta o assistente às consultas. Nesta reprodução, cada pergunta chama um cálculo local sobre as linhas acima.');
+}
+function templates(){
+ const data=[['Essencial',15,1800],['Pro',10,2200],['Essencial',9,1080],['Pro',8,1760]],active=data.filter(r=>!s.model||r[0]===['','Essencial','Pro'][s.model]);
+ const n=active.reduce((a,b)=>a+b[1],0),gross=active.reduce((a,b)=>a+b[2],0);
+ return row(pills('model',['Todos os produtos','Essencial','Pro']),'<small>Reprodução web · Lógica de um modelo de BI</small>')+
+ stats(stat('Vendas',brl(gross),'Soma dos pedidos','mint'),stat('Pedidos',n,'No filtro selecionado'),stat('Ticket médio','R$ '+num(gross/n,2),'Vendas ÷ pedidos'))+
+ group('blocks',panel('Estrutura do modelo','<p class="sub">O filtro percorre as dimensões até a tabela de vendas.</p>'+['Calendário · data da venda','Produto · linha e descrição','Canal · origem da compra'].map(t=>'<div class="item">'+t+' <span class="mint"> → Vendas</span></div>').join('')),
+ panel('Medidas reutilizáveis',['Vendas totais = SUM(Vendas[valor])','Pedidos = DISTINCTCOUNT(Vendas[pedido_id])','Ticket médio = DIVIDE([Vendas totais], [Pedidos])'].map(t=>'<div class="item"><code>'+t+'</code></div>').join(''))) +
+ note('<b>Validação do modelo</b> &nbsp; Ao mudar o produto, o filtro atualiza a receita e a contagem de pedidos. O ticket médio é recalculado a partir desses dois totais.');
+}
+const pages=[ingestion,finances,people,reconciliation,retention,marketing,leads,queries,templates];
+const sequence=[1,3,0,4,5,6,7,8,2];
+const display=i=>cases[i][0].slice(0,2);
+$('nav').innerHTML=sequence.map(i=>`<a class="navitem" href="#${display(i)}"><span>${display(i)}</span>${cases[i][1]}</a>`).join('');
+$('#mobile').innerHTML=sequence.map(i=>`<option value="${display(i)}">${display(i)} · ${cases[i][1]}</option>`).join('');
+function render(){
+ work.innerHTML=pages[current]();
+ if(current===1&&s.page===1)calculate();
+}
+function route(){
+ const match=cases.findIndex((c,i)=>display(i)===location.hash.slice(1));
+ current=match<0?1:match;
+ s={...initial};
+ document.querySelectorAll('.navitem').forEach(el=>{
+   if(el.hash==='#'+display(current))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+ });
+ $('#mobile').value=display(current);
+ const [slug,name,subtitle,stack,problem,solution,result,tryIt]=cases[current];
+ document.title=name+' · Thales Peixe';
+ $('h1').textContent=name;$('.head p').textContent=subtitle;
+ $('#id').textContent='Projeto '+display(current);
+ $('#case').open=false;
+ $('#case div').innerHTML=[['Problema',problem],['Como executei',solution],['Resultado na operação',result],['Experimente',tryIt],['Tecnologias do projeto',stack]].map(([h,p])=>'<h2>'+h+'</h2><p>'+p+'</p>').join('');
+ render();
+ window.scrollTo(0,0);
+}
+work.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');
+ if(!b)return;
+ const {action,i}=b.dataset;
+ if(action==='reset')s={...initial,page:1};
+ else s[action]=Number(i);
+ render();
+ work.querySelector(`[data-action="${action}"][data-i="${i}"]`)?.focus({preventScroll:true});
+});
+work.addEventListener('input',e=>{
+ const k=e.target.dataset.key;
+ if(k){s[k]=Number(e.target.value);calculate()}
+});
+$('#mobile').onchange=e=>location.hash=e.target.value;
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

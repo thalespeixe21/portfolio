@@ -1,99 +1,39 @@
-# Automacao de RH Operacional
+[← Portfólio de Thales Peixe](../../README.md) &nbsp; / &nbsp; Projeto 03
 
-> Geracao de contratos PJ, admissao/desligamento automatizado e sync de dados organizacionais.
+# Operações de RH
 
-**Empresa:** VG Empreendimentos
-**Cargo:** Analista Financeiro — Data, Fiscal & Performance
-**Periodo:** Set/2025 — Atual
+**Como atualizar os cadastros sem perder informações já validadas?**
 
----
+Python · Google Sheets · PostgreSQL
 
-## Contexto
+A planilha de origem e o cadastro da equipe tinham campos diferentes. A atualização precisava preservar os dados complementares já registrados.
 
-Alem do financeiro, estruturei processos operacionais de RH. A empresa opera com prestadores PJ, organizados em multiplos departamentos e niveis de senioridade. Antes, tudo era manual: contratos preenchidos no Word, planilhas atualizadas a mao, desligamentos sem padrao.
+## Resultado na operação
 
-## O Que Eu Fiz
+O RH passou a ter uma visão consolidada do quadro de pessoas. A rotina preservava os campos complementares sem exigir que alguém os digitasse novamente.
 
-### Geracao Automatica de Contratos PJ
+## Como executei
 
-Script Python que gera contrato pronto para assinar (DOCX + PDF):
-- 13 templates para diferentes tipos de contrato
-- Preenchimento automatico de todos os campos
+Mapeei os campos da planilha, padronizei departamentos e separei os dados mantidos no banco dos que vinham da fonte. Automatizei a sincronização e preparei consultas por departamento e situação cadastral.
 
-```python
-def gerar_contrato(dados: dict) -> tuple[str, str]:
-    template = carregar_template("pj_padrao")
-    contrato = template.render(
-        nome_prestador=dados["nome"],
-        documento=dados["documento"],
-        cargo=dados["cargo"],
-        valor_mensal=formatar_brl(dados["salario"]),
-        data_inicio=dados["data_inicio"].strftime("%d/%m/%Y"),
-    )
-    docx = salvar_docx(contrato, dados["nome"])
-    pdf = converter_para_pdf(docx)
-    return docx, pdf
-```
+[Rotina em Python](sample-code/hr_sync.py) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
 
-### Sync Diario de Colaboradores
+## Demonstração com dados fictícios
 
-GitHub Actions rodando as 06:00 UTC:
-- Le planilha de RH (Google Sheets — fonte de verdade)
-- Carrega no PostgreSQL via TRUNCATE + INSERT
-- **Preserva emails corporativos** (campo derivado, nao existe na planilha)
+![Cadastros e situação dos campos preservados na sincronização](../../demo/imagens/03.png)
 
-```python
-def sync_colaboradores(dados_planilha, db):
-    emails = {r["nome"]: r["email"] for r in db.query("SELECT nome, email FROM colaboradores")}
-    db.execute("TRUNCATE colaboradores CASCADE")
-    for row in dados_planilha:
-        row["email"] = emails.get(row["nome"])
-        if row["status"] == "desligado":
-            row["email_suspenso"] = True
-        db.insert("colaboradores", row)
-```
+Alterne entre a origem e a base consolidada. Os exemplos usam identificadores fictícios, sem nomes ou contatos.
 
-### Workflows Automatizados
+## Decisão técnica
 
-**Admissao:** Gerar contrato → Atualizar planilha → Sync banco → Criar email → Adicionar no Slack
+Separei a responsabilidade por cada campo. As informações da equipe vêm da planilha. Os dados complementares mantidos no banco precisam sobreviver à sincronização. A [amostra do tratamento em Python](sample-code/hr_sync.py) ilustra a leitura e a preservação desses campos.
 
-**Desligamento:** Gerar distrato → Marcar desligado → Suspender email (nao deletar) → Sync banco → Calcular pagamento final
+### Confira no exemplo
 
-### Views Analiticas
+Na opção **Planilha de origem**, o campo complementar fica vazio. Em **Base consolidada**, os cadastros fictícios já conhecidos preservam esse campo e o novo registro E-12 fica pendente para revisão. A distribuição considera apenas pessoas ativas.
 
-```sql
-CREATE VIEW vw_headcount_departamento AS
-SELECT d.nome, COUNT(*) as headcount, SUM(c.salario) as folha_total
-FROM colaboradores c
-JOIN cargos ca ON c.cargo_id = ca.id
-JOIN departamentos d ON ca.departamento_id = d.id
-WHERE c.status = 'ativo'
-GROUP BY d.nome;
-```
-
-## Escala
-
-O sistema gerencia multiplos departamentos, dezenas de cargos, diversos niveis de senioridade e dezenas de colaboradores (ativos + desligados). Numeros exatos omitidos por confidencialidade.
-
-## Stack
-
-| Componente | Tecnologia |
-|------------|-----------|
-| Contratos | Python (docx, fpdf2) |
-| Fonte de dados | Google Sheets API (gspread) |
-| Banco de dados | PostgreSQL (Supabase) |
-| Agendador | GitHub Actions (diario, 06:00 UTC) |
+O exemplo não usa cadastros reais nem executa rotinas de admissão ou desligamento.
 
 ---
 
-## Valor Gerado
-
-| Antes | Depois | Impacto |
-|-------|--------|---------|
-| Contrato preenchido manualmente no Word (~2h por admissao) | Script gera DOCX + PDF em segundos com todos os campos preenchidos | **Reducao de ~87% no tempo** (de 2h para ~15min por admissao) |
-| Planilha de RH atualizada manualmente | Sync diario automatico (GitHub Actions, 06:00 UTC) | **Zero atraso** — banco sempre reflete a planilha fonte |
-| Emails corporativos perdidos no TRUNCATE | Preservacao automatica: salva antes, restaura depois | **100% dos emails preservados** — historico de comunicacao intacto |
-| Desligamento sem padrao (cada gestor fazia diferente) | Workflow padronizado: distrato + suspensao de email + sync | **Processo padronizado e auditavel** — nenhum passo esquecido |
-| Sem visao consolidada de headcount e custos | Views SQL com headcount por departamento, turnover, distribuicao | **Visibilidade completa** para decisoes de contratacao e orcamento |
-
-**Insight principal:** A automacao nao so economizou tempo — eliminou erros humanos. Antes, ja aconteceu de um colaborador ser desligado e o email continuar ativo por semanas, ou de um contrato sair com dados errados. Com o workflow padronizado, cada etapa e executada na ordem certa, sem depender de checklist manual.
+Para testar, abra o arquivo `index.html` baixado e selecione **03 · Operações de RH**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

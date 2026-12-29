@@ -1,116 +1,43 @@
-# Reconciliacao e Recuperacao de Valores
+[← Portfólio de Thales Peixe](../../README.md) &nbsp; / &nbsp; Projeto 04
 
-> Auditoria de dados e cruzamento de extratos entre plataformas de pagamento que resultou na recuperacao de volume significativo de valores retidos (equivalente a varios meses de faturamento).
+# Conciliação de pagamentos
 
-**Empresa:** VG Empreendimentos
-**Cargo:** Analista Financeiro — Data, Fiscal & Performance
-**Periodo:** Set/2025 — Atual
+**Quais pedidos explicam a diferença entre o valor esperado e o recebido?**
 
----
+Python · pandas · SQL
 
-## Contexto
+Comparar apenas os totais dos relatórios de venda e pagamento dificultava descobrir qual transação precisava ser investigada.
 
-A empresa opera com multiplas plataformas de pagamento (nacionais e internacionais), cada uma com moedas, formatos de order ID, estruturas de taxas e prazos de liquidacao diferentes. Algumas retêm percentuais das vendas por periodos longos (ex: 10% por 180 dias).
+## Resultado na operação
 
-Antes, a reconciliacao era mensal e manual (levava dias), divergencias passavam despercebidas, e ninguem sabia exatamente quanto a empresa tinha retido em cada plataforma.
+O financeiro conseguiu localizar a origem de divergências e apresentar as transações correspondentes às plataformas para regularização.
 
-## O Que Eu Fiz
+## Como executei
 
-Recuperei **volume significativo de valores retidos** em plataformas de pagamentos (equivalente a varios meses de faturamento), por meio de:
-- **Auditoria de dados**: cruzamento sistematico entre base interna e relatorios das plataformas
-- **Cruzamento de extratos**: match por `order_id` entre fontes diferentes
-- **Negociacao direta**: contato com plataformas para liberacao de valores retidos
+Normalizei identificadores de pedidos e cruzei o histórico de vendas com os registros das plataformas. Separei pedidos ausentes, diferenças de valor e possíveis duplicidades de reembolso. Usei os registros para investigar os repasses.
 
-### Engine de Reconciliacao
+[Motor de conciliação](sample-code/reconciliation_engine.py) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
 
-O `order_id` e a chave universal. Uma venda pode ter multiplos eventos: venda inicial, upsell, rebill, reembolso, chargeback.
+## Demonstração com dados fictícios
 
-```python
-def reconciliar_pedidos(pedidos_db, relatorios_plataforma):
-    """
-    Cruza pedidos entre banco e relatorios das plataformas.
-    Relacao: 1 order_id -> N eventos
-    """
-    todos_pedidos = {}
-    for plataforma, df in relatorios_plataforma.items():
-        for _, row in df.iterrows():
-            oid = normalizar_order_id(row["order_id"])
-            if oid not in todos_pedidos:
-                todos_pedidos[oid] = []
-            todos_pedidos[oid].append({
-                "plataforma": plataforma,
-                "tipo": row["event_type"],
-                "valor_usd": row["amount"],
-            })
+![Conferência de repasses com divergências por pedido](../../demo/imagens/04.png)
 
-    ids_banco = set(pedidos_db["order_id"].unique())
-    ids_plataforma = set(todos_pedidos.keys())
+Filtre as pendências e abra um pedido. Na demonstração, o esperado é a venda menos os reembolsos, sem taxas. Dois reembolsos do mesmo pedido são somados antes da comparação.
 
-    matched = ids_banco & ids_plataforma
-    so_no_banco = ids_banco - ids_plataforma
-    so_na_plataforma = ids_plataforma - ids_banco
+## Como investiguei as diferenças
 
-    return resultado
-```
+1. Padronizei os códigos dos pedidos para comparar extratos com formatos diferentes.
+2. Separei os registros localizados em apenas uma das fontes dos que aparecem nas duas com valores divergentes.
+3. Analisei os eventos de cada pedido antes de classificar uma possível duplicidade ou levar a diferença à plataforma.
 
-### Deduplicacao que Detectou Inflacao de Receita
+O [código de referência](sample-code/reconciliation_engine.py) ilustra a comparação entre origens, a análise de duplicidades e a geração de um resumo.
 
-Uma plataforma reportava pedidos duplicados, inflando a receita em ~15%:
+### Confira no exemplo
 
-```python
-# CRITICO: sem dedup por order_id, receita infla ~15%
-df_pedidos = df_pedidos.drop_duplicates(subset=["order_id"], keep="last")
+Na tela, **P-102** tem uma venda de R$ 180 e dois reembolsos legítimos de R$ 20 e R$ 10. Somar os reembolsos por pedido antes da comparação evita repetir a venda. O esperado e o recebido ficam em R$ 150.
 
-# Reembolsos: chave composta
-df_reembolsos = df_reembolsos.drop_duplicates(
-    subset=["order_id", "event_type", "date", "price_usd"], keep="last"
-)
-```
-
-### Reconciliacao Cambial
-
-Compara BRL da plataforma vs. PTAX oficial do Banco Central:
-
-```python
-def reconciliar_cambio(pedidos, taxas_cambio):
-    merged = pedidos.merge(taxas_cambio[["date", "ptax_venda"]], on="date", how="left")
-    merged["brl_esperado"] = merged["valor_usd"] * merged["ptax_venda"]
-    merged["diff_fx_pct"] = abs(
-        (merged["brl_reportado"] - merged["brl_esperado"]) / merged["brl_esperado"] * 100
-    )
-    merged["alerta_fx"] = merged["diff_fx_pct"] > 2.0
-    return merged
-```
-
-## Resultados Reais
-
-| O que foi feito | Resultado |
-|-----------------|-----------|
-| Auditoria de valores retidos | Volume recuperado equivalente a varios meses de faturamento |
-| Deteccao de duplicatas | Corrigiu ~15% de inflacao de receita |
-| Reconciliacao | De mensal/manual para diaria/automatizada |
-| Contas a receber | Visibilidade completa de valores retidos e prazos |
-
-## Stack
-
-| Componente | Tecnologia |
-|------------|-----------|
-| Linguagem | Python (pandas) |
-| Banco de dados | PostgreSQL (Supabase) |
-| Taxas de cambio | API do Banco Central (PTAX) |
-| Chave de reconciliacao | order_id (normalizado entre plataformas) |
+Depois de filtrar **Só pendências**, o P-103 tem uma diferença de R$ 20 e o P-104 ainda não tem repasse identificado. Os R$ 110 indicam o que conferir. Uma diferença pode ser explicada por prazo ou regra de liquidação e, isoladamente, não comprova perda financeira.
 
 ---
 
-## Valor Gerado
-
-| Antes | Depois | Impacto |
-|-------|--------|---------|
-| Reconciliacao mensal e manual (levava dias) | Reconciliacao diaria e automatizada | **Reducao de ~90% no tempo** e frequencia 30x maior (mensal para diaria) |
-| Divergencias passavam despercebidas por meses | Deteccao automatica com alerta de divergencia acima de 2% | **Identificacao proativa** — problemas detectados no mesmo dia |
-| Receita inflada ~15% por duplicatas de uma plataforma | Deduplicacao sistematica por `order_id` | **Correcao de ~15% de distorcao na receita** — numeros agora confiaveis |
-| Ninguem sabia quanto tinha retido em cada plataforma | Rastreamento de liquidacao com prazos e politicas por plataforma | **Visibilidade de 100% dos valores retidos** e previsao de fluxo de caixa |
-| Conversao cambial sem padrao (cada planilha usava uma taxa) | PTAX oficial do Banco Central, com reconciliacao automatica | **Precisao cambial padronizada** — eliminou divergencias entre areas |
-| Valores retidos "esquecidos" nas plataformas | Auditoria sistematica + negociacao direta | **Recuperacao de volume equivalente a varios meses de faturamento** |
-
-**Insight principal:** O maior valor nao foi a automacao em si — foi a descoberta. Antes de cruzar os dados sistematicamente, a empresa simplesmente nao sabia que tinha valores significativos retidos em plataformas. A deduplicacao revelou que uma plataforma reportava pedidos duplicados, inflando a receita em ~15%. Sem essa correcao, todas as decisoes de investimento em marketing estavam baseadas em numeros errados.
+Para testar, abra o arquivo `index.html` baixado e selecione **04 · Conciliação de pagamentos**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

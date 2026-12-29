@@ -1,0 +1,7 @@
+// Crie estas medidas individualmente no Power BI.
+// Modelo demonstrativo com uma linha por pedido na tabela Vendas.
+Vendas totais = SUM(Vendas[valor])
+
+Pedidos = DISTINCTCOUNT(Vendas[pedido_id])
+
+Ticket médio = DIVIDE([Vendas totais], [Pedidos])
