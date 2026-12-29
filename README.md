@@ -2,7 +2,7 @@
 
 Trabalho com dados desde a coleta até a decisão que alguém precisa tomar. Aqui mostro como usei Python, SQL e Power BI para conferir pagamentos, acompanhar vendas e priorizar melhorias na operação.
 
-**[Dashboard financeiro](projects/02-dashboard-financeiro/)** · [Conciliação de pagamentos](projects/04-reconciliacao-pagamentos/) · [Retenção por bairro](projects/05-retencao-telecom/) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+**[Dashboard financeiro](projects/02-dashboard-financeiro/)** · [Conciliação de pagamentos](projects/04-reconciliacao-pagamentos/) · [Retenção por bairro](projects/05-retencao-telecom/) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Quanto uma campanha precisa vender para cobrir os custos?
 
@@ -37,6 +37,6 @@ Construí um dashboard para a direção acompanhar o resultado do mês e simular
 
 ## Experimentar no navegador
 
-[Baixe o arquivo HTML](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html) e abra-o no navegador. As nove demonstrações funcionam sem internet, instalação ou login. Em cada tela, abra **Como executei e o que mudou na operação** para consultar o contexto do projeto.
+[Baixe a demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip), extraia o ZIP e abra o arquivo `index.html` no navegador. As nove demonstrações funcionam sem internet, instalação ou login. Em cada tela, abra **Como executei e o que mudou na operação** para consultar o contexto do projeto.
 
 [Ver o código da demonstração](demo/index.html) · [Como gerar as capturas](demo/README.md)

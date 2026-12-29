@@ -16,7 +16,7 @@ O financeiro conseguiu localizar a origem de divergências e apresentar as trans
 
 Normalizei identificadores de pedidos e cruzei o histórico de vendas com os registros das plataformas. Separei pedidos ausentes, diferenças de valor e possíveis duplicidades de reembolso. Usei os registros para investigar os repasses.
 
-[Motor de conciliação](sample-code/reconciliation_engine.py) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Motor de conciliação](sample-code/reconciliation_engine.py) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -40,4 +40,4 @@ Depois de filtrar **Só pendências**, o P-103 tem uma diferença de R$ 20 e o P
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **04 · Conciliação de pagamentos**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **04 · Conciliação de pagamentos**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

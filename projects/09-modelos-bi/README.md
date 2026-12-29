@@ -16,7 +16,7 @@ A padronização reduziu em cerca de 40% o tempo de entrega de dashboards person
 
 Organizei os dados em um modelo estrela, com tabelas de fatos e dimensões. Padronizei os tratamentos no Power Query, as medidas em DAX e a estrutura visual em modelos reutilizáveis do Power BI.
 
-[Medidas demonstrativas em DAX](medidas.dax) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Medidas demonstrativas em DAX](medidas.dax) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -43,4 +43,4 @@ O exemplo reduz o modelo a uma tabela para facilitar a conferência das medidas.
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **09 · Modelos de BI**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **09 · Modelos de BI**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

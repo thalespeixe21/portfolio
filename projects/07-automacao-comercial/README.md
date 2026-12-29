@@ -16,7 +16,7 @@ O comercial passou a receber os novos contatos sem depender da atualização man
 
 Usei webhooks para receber o evento de cadastro e o Make para encaminhar as informações ao time comercial. Assim, o fluxo podia começar no envio do formulário.
 
-[Simulação local do fluxo](exemplo.py) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Simulação local do fluxo](exemplo.py) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -40,4 +40,4 @@ Execute `python exemplo.py` nesta pasta. A [simulação em Python](exemplo.py) u
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **07 · Distribuição de leads**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **07 · Distribuição de leads**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

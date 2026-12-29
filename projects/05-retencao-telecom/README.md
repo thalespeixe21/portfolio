@@ -16,7 +16,7 @@ Suporte e equipe técnica usaram a análise para priorizar substituições de eq
 
 Cruzei os motivos de cancelamento e as reclamações por bairro. Montei no Power BI uma visão de retenção que permitia investigar a concentração das perdas e os motivos registrados.
 
-[Consulta demonstrativa por bairro](exemplo.sql) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Consulta demonstrativa por bairro](exemplo.sql) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -43,4 +43,4 @@ Os percentuais de retenção do projeto descrevem a experiência profissional. A
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **05 · Retenção por bairro**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **05 · Retenção por bairro**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

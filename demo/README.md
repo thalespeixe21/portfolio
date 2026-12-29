@@ -2,7 +2,7 @@
 
 [← Voltar ao portfólio](../README.md)
 
-[Baixe o HTML](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html) e abra o arquivo no navegador. Se já clonou o repositório, abra [index.html](index.html) diretamente. Escolha o projeto pelo menu lateral ou pelo seletor no celular.
+[Baixe a demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip), extraia o ZIP e abra `index.html` no navegador. Se já clonou o repositório, abra [index.html](index.html) diretamente. Escolha o projeto pelo menu lateral ou pelo seletor no celular.
 
 O HTML contém os dados fictícios e toda a lógica de exibição. Funciona offline, sem autenticação, chamadas de rede ou gravação de dados. As telas foram reconstruídas para demonstrar decisões dos projetos. As integrações de produção e os arquivos de clientes ficam fora do repositório.
 
@@ -28,7 +28,7 @@ python -m playwright install chromium
 python demo/capturar.py
 ```
 
-O script abre o HTML local em um contexto temporário sem acesso à rede e grava dez arquivos PNG em [imagens](imagens/). O segundo print financeiro mostra a mudança na taxa de reembolso. Os números nos prints são exclusivamente ilustrativos.
+O script abre o HTML local em um contexto temporário sem acesso à rede e grava dez arquivos PNG em [imagens](imagens/). Também gera `portfolio-interativo.zip` com o HTML para download. O segundo print financeiro mostra a mudança na taxa de reembolso. Os números nos prints são exclusivamente ilustrativos.
 
 ## Código de referência
 

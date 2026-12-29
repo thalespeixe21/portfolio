@@ -16,7 +16,7 @@ A direção passou a consultar o resultado do mês pelo navegador e a testar o i
 
 Organizei no PostgreSQL a apuração mensal do resultado. Separei vendas avulsas de assinaturas e criei uma aplicação web com acesso autenticado pelo Supabase. As consultas SQL alimentavam a visão mensal, a composição dos custos e um simulador de cenários.
 
-[Lógica do simulador original](sample-code/scenario_simulator.js) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Lógica do simulador original](sample-code/scenario_simulator.js) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -58,4 +58,4 @@ A projeção mantém as assinaturas constantes, considera apenas os custos exibi
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **02 · Dashboard financeiro**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **02 · Dashboard financeiro**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

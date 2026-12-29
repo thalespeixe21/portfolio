@@ -16,7 +16,7 @@ O RH passou a ter uma visão consolidada do quadro de pessoas. A rotina preserva
 
 Mapeei os campos da planilha, padronizei departamentos e separei os dados mantidos no banco dos que vinham da fonte. Automatizei a sincronização e preparei consultas por departamento e situação cadastral.
 
-[Rotina em Python](sample-code/hr_sync.py) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Rotina em Python](sample-code/hr_sync.py) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -36,4 +36,4 @@ O exemplo não usa cadastros reais nem executa rotinas de admissão ou desligame
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **03 · Operações de RH**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **03 · Operações de RH**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

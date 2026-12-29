@@ -1,5 +1,6 @@
 """Captura apenas a demonstração local, sem usar perfil, contas ou rede."""
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from playwright.sync_api import sync_playwright
 
@@ -32,6 +33,10 @@ def main():
                 assert "R$ 27.600" in page.locator("#result").inner_text()
                 page.screenshot(path=IMAGES / "02-simulador.png", full_page=True)
         browser.close()
+    # Inclui apenas o HTML autônomo, com quebras de linha uniformes entre sistemas.
+    html = (BASE / "index.html").read_text(encoding="utf-8")
+    with ZipFile(BASE / "portfolio-interativo.zip", "w") as out:
+        out.writestr(ZipInfo("index.html"), html, compress_type=ZIP_DEFLATED)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ As áreas passaram a consultar uma base comum sem esperar a exportação manual 
 
 Conectei APIs e planilhas a uma rotina em Python. Defini regras de identificação por fonte, tratei registros repetidos e organizei a carga no PostgreSQL. Agendei a execução pelo GitHub Actions e usei consultas SQL para consolidar os indicadores.
 
-[Extração e carga em Python](sample-code/sync_engine.py) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Extração e carga em Python](sample-code/sync_engine.py) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -38,4 +38,4 @@ O [exemplo de agendamento](sample-code/github_actions_workflow.yml) mostra como 
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **01 · Integração de dados**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **01 · Integração de dados**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

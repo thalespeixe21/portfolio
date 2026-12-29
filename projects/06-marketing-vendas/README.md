@@ -16,7 +16,7 @@ Os times passaram a comparar a captação de contatos com as vendas efetivas e a
 
 Integrei informações de mídia e CRM para acompanhar o caminho do anúncio até a venda. Trabalhei também no rastreamento de eventos e consolidei os indicadores de marketing e vendas em painéis.
 
-[Cálculo demonstrativo de custos](exemplo.sql) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Cálculo demonstrativo de custos](exemplo.sql) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -39,4 +39,4 @@ A consulta roda no SQLite ou PostgreSQL sem conexão com plataformas de anúncio
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **06 · Campanhas e vendas**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **06 · Campanhas e vendas**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.

@@ -16,7 +16,7 @@ A direção passou a consultar indicadores e campanhas em linguagem natural. A d
 
 Desenvolvi um servidor MCP para conectar agentes de IA aos dados financeiros. As consultas organizavam as informações por indicador e período para responder às perguntas da operação.
 
-[Função demonstrativa de consulta](exemplo.py) · [Baixar demonstração interativa](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/index.html)
+[Função demonstrativa de consulta](exemplo.py) · [Baixar demonstração (.zip)](https://github.com/thalespeixe21/portfolio/raw/refs/heads/master/demo/portfolio-interativo.zip)
 
 ## Demonstração com dados fictícios
 
@@ -36,4 +36,4 @@ Execute `python exemplo.py` para ver as devoluções da [função de consulta](e
 
 ---
 
-Para testar, abra o arquivo `index.html` baixado e selecione **08 · Consultas com IA**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
+Para testar, extraia o ZIP, abra `index.html` no navegador e selecione **08 · Consultas com IA**. As [instruções da demonstração](../../demo/README.md) explicam como reproduzir as capturas.
